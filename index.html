@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bouncing Ball with Black Nikul</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      position: relative;
+      transition: background 1s ease;
+    }
+
+    .background-text {
+      position: absolute;
+      font-size: 180px;
+      font-weight: bold;
+      color: rgba(0, 0, 0, 0.1); /* Black color with low opacity */
+      text-shadow:
+        0 0 20px rgba(0, 0, 0, 0.1),
+        0 0 40px rgba(0, 0, 0, 0.05);
+      user-select: none;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .ball {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      position: absolute;
+      animation: bounce 1.5s infinite ease-in-out;
+      z-index: 1;
+    }
+
+    .ball1 {
+      background: radial-gradient(circle at 30% 30%, #ff9a9e, #fad0c4);
+      box-shadow: 0 0 20px #ff9a9e, 0 0 40px #fad0c4;
+    }
+
+    .ball2 {
+      background: radial-gradient(circle at 30% 30%, #a1c4fd, #c2e9fb);
+      box-shadow: 0 0 20px #a1c4fd, 0 0 40px #c2e9fb;
+    }
+
+    .ball3 {
+      background: radial-gradient(circle at 30% 30%, #fbc2eb, #a6c1ee);
+      box-shadow: 0 0 20px #fbc2eb, 0 0 40px #a6c1ee;
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-100px);
+      }
+    }
+  </style>
+</head>
+<body id="body">
+
+  <div class="background-text">Nikul</div>
+  <div id="ball" class="ball ball1"></div>
+
+  <script>
+    const ball = document.getElementById('ball');
+    const body = document.getElementById('body');
+
+    const ballClasses = ['ball1', 'ball2', 'ball3'];
+    const backgrounds = [
+      'linear-gradient(135deg, #0f2027, #ff6a88, #fad0c4)',
+      'linear-gradient(135deg, #1c92d2, #f2fcfe)',
+      'linear-gradient(135deg, #fbc2eb, #a6c1ee)'
+    ];
+
+    let index = 0;
+
+    setInterval(() => {
+      ball.classList.remove(ballClasses[index]);
+      index = (index + 1) % ballClasses.length;
+      ball.classList.add(ballClasses[index]);
+      body.style.background = backgrounds[index];
+    }, 3000);
+  </script>
+
+</body>
+</html>
